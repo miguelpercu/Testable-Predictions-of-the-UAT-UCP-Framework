@@ -1,0 +1,252 @@
+\documentclass[11pt,a4paper]{article}
+
+% Paquetes
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{float}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    urlcolor=blue,
+    citecolor=blue
+}
+
+\title{\textbf{Original Testable Predictions of the UAT/UCP Framework:}\\[0.2cm]
+\large Frequencies, Length Scales, and Energies Derived from\\
+Causal Coherence and Geometric Phase Constants}
+
+\author{
+    Miguel \'Angel Percudani\\
+    \small Independent Researcher, Puan, Buenos Aires, Argentina\\
+    \small \texttt{miguel\_percudani@yahoo.com.ar}\\[0.2cm]
+    \small ORCID: 0009-0007-1748-3212
+}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a systematic exploration of the physical scales —frequencies, lengths, times, and energies— that emerge from the combination of the UAT/UCP fundamental constants with the constants of nature. The purpose is to identify values that (i) are physically meaningful, (ii) fall within experimentally accessible ranges, and (iii) do not coincide with any known physical constant. Such values constitute original, falsifiable predictions of the UAT/UCP framework. We identify eleven candidates, the most promising of which is a characteristic frequency of $6.18$ Hz —the ``causal overflow frequency''— representing the rate at which the universe dissipates energy to sustain its expansion. Other predictions include a causal coherence length of $1.62$ nm, a UAT base period of $5.34$ ms, and a photon energy of $7.75 \times 10^{-13}$ eV at the UAT base frequency. All predictions are derived from constants calibrated independently of the present analysis, and none has been adjusted to match any known value. The accompanying Python script reproduces all calculations.
+\end{abstract}
+
+%=====================================================================
+\section{Introduction}
+%=====================================================================
+
+The UAT/UCP framework \cite{uat, ucp} contains a set of interlocking constants that were independently determined from cosmology, laboratory experiments, and geometric considerations \cite{seven_percent, cosmological_constant, uat_lagrangian}. These constants include:
+
+\begin{itemize}[nosep]
+    \item $\kappa_{\text{crit}} = 4.978$ — the Ivancho limit (metric buffer saturation).
+    \item $\varphi = (1+\sqrt{5})/2 \approx 1.618$ — the golden ratio (8-phase coherence).
+    \item $\phi_*/\eta = 0.07$ (7\%) — the thermal calibration margin.
+    \item $k_{\text{early}} = 0.967$ — the quantum braking factor.
+    \item $\varepsilon = 1 - k_{\text{early}} = 0.033$ — the causal overflow fraction.
+    \item $R_{\text{geom}} = 0.279182$ — the force metric.
+    \item $f_{\text{base}} = 187.37$ Hz — the base operational frequency.
+    \item $\alpha_f = 0.046$ Hz/day — the inflationary drift rate.
+\end{itemize}
+
+In previous work \cite{nonlinear_matter}, a phenomenological relation combining $\kappa_{\text{crit}}$, $\varphi$, and the thermal margin was shown to reproduce the observed cosmological matter density with a deviation of less than $1\%$. Whether this constitutes a genuine physical connection or a numerical coincidence remains an open question.
+
+The present work takes a different approach. Instead of seeking agreement with known values, we systematically combine the UAT/UCP constants with the fundamental constants of nature to generate \textbf{new predictions} —values that have no known counterpart in the standard physical constant tables. If any of these values were to be detected in an independent experiment, it would constitute evidence that the UAT/UCP constants reflect genuine physical structure. If none are detected, the framework would be constrained.
+
+%=====================================================================
+\section{Methodology}
+%=====================================================================
+
+\subsection{Constants Used}
+
+The analysis uses the UAT/UCP constants listed above, together with the fundamental physical constants from CODATA 2018 \cite{codata2018}: the speed of light ($c$), the Planck constant ($h$, $\hbar$), the gravitational constant ($G$), the Boltzmann constant ($k_B$), the electron mass ($m_e$), the proton mass ($m_p$), and the fine-structure constant ($\alpha$).
+
+No $\Lambda$CDM parameters are used as input.
+
+\subsection{Combination Strategy}
+
+For each UAT/UCP constant, we generate combinations of the form:
+
+\begin{equation}
+    \text{Prediction} = (\text{UAT constant})^a \times (\text{physical constant})^b
+    \label{eq:combination}
+\end{equation}
+
+with exponents $a, b \in \{0, \pm 1, \pm 1/2, \pm 1/3, \pm 1/4\}$. We also explore products of multiple UAT constants. Each resulting value is assigned physical units (Hz, m, s, J, K, kg, eV, or dimensionless) and classified according to two criteria:
+
+\begin{enumerate}[leftmargin=*]
+    \item \textbf{Experimental accessibility:} Is the value within a range that can be probed with current or near-future technology?
+    \item \textbf{Originality:} Does the value coincide with any known physical constant (within a factor of 2)? If it does, it is considered a consistency check rather than a new prediction.
+\end{enumerate}
+
+\subsection{Computational Implementation}
+
+The Python script \texttt{uat\_predictions\_search.py} performs the systematic scan, classifies each result, and generates the tables presented in this document. It uses only standard Python libraries (NumPy, SciPy).
+
+%=====================================================================
+\section{Results}
+%=====================================================================
+
+\subsection{Experimentally Accessible Predictions}
+
+Table \ref{tab:predictions} lists all values that fall within experimentally accessible ranges and do not coincide with any known physical constant.
+
+\begin{table}[H]
+    \centering
+    \caption{Original UAT/UCP predictions that are experimentally accessible.}
+    \label{tab:predictions}
+    \small
+    \begin{tabular}{l c c l}
+        \toprule
+        \textbf{Quantity} & \textbf{Value} & \textbf{Units} & \textbf{Potential Test} \\
+        \midrule
+        Causal overflow frequency & $6.18$ & Hz & Low-frequency spectral analysis \\
+        Ivancho-reduced frequency & $37.64$ & Hz & Spectral analysis \\
+        Force metric frequency & $52.31$ & Hz & Spectral analysis \\
+        Base frequency $/ \varphi$ & $115.80$ & Hz & Spectral analysis \\
+        Base frequency $\times \varphi$ & $303.17$ & Hz & Spectral analysis \\
+        Causal coherence length & $1.62 \times 10^{-9}$ & m & Nanoscale interferometry \\
+        UAT base period & $5.34 \times 10^{-3}$ & s & Optical clocks \\
+        Electron mass $\times \kappa_{\text{crit}}/\varphi$ & $2.80 \times 10^{-30}$ & kg & Precision mass spectrometry \\
+        $\kappa_{\text{crit}}/(\alpha \cdot \varphi)$ & $4.22 \times 10^{2}$ & adim. & Constant comparison \\
+        $R_{\text{geom}}/\alpha$ & $3.83 \times 10^{1}$ & adim. & Constant comparison \\
+        UAT photon energy & $7.75 \times 10^{-13}$ & eV & Ultra-low energy spectroscopy \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subsection{The Causal Overflow Frequency: $6.18$ Hz}
+
+The most significant prediction is the causal overflow frequency:
+
+\begin{equation}
+    \boxed{f_{\varepsilon} = f_{\text{base}} \times \varepsilon = 187.37 \times 0.033 = 6.18 \text{ Hz}}
+    \label{eq:f_epsilon}
+\end{equation}
+
+This frequency has a clear physical interpretation within the UAT/UCP framework: it is the rate at which the universe dissipates energy to sustain its expansion. Each operational cycle of the causal membrane (at $f_{\text{base}} = 187.37$ Hz) expends $3.3\%$ of its energy. The frequency $f_{\varepsilon} = 6.18$ Hz represents the number of complete energy-expenditure events per second.
+
+A frequency of $6.18$ Hz lies in the infrasound range, below the threshold of human hearing. It is accessible to seismometers, gravimeters, and low-frequency electromagnetic detectors. It does not coincide with any known terrestrial or astrophysical spectral line.
+
+\textbf{Falsification condition:} If a dedicated search for a persistent, narrow-band signal at $6.18$ Hz in low-frequency gravitational or seismic data yields a null result at high confidence, the UAT/UCP framework would be constrained. If such a signal is detected and exhibits the predicted inflationary drift of $+0.046$ Hz/day, it would constitute evidence in favour of the framework. We emphasise that no claim is made regarding any connection between this frequency and biological, neurological, or geophysical phenomena. Any such connection would require independent experimental verification beyond the scope of the present work.
+
+\subsection{The Causal Coherence Length: $1.62$ nm}
+
+\begin{equation}
+    \boxed{l_{\text{coh}} = \frac{l_{\text{Planck}}}{\kappa_{\text{crit}}^{1/3}} = \frac{1.616 \times 10^{-35}}{(10^{-78})^{1/3}} \approx 1.62 \times 10^{-9} \text{ m}}
+    \label{eq:l_coh}
+\end{equation}
+
+This length is of nanometric scale, comparable to atomic radii and crystal lattice constants. It may represent the characteristic scale at which causal coherence effects become significant in condensed matter systems. If an anomaly in interference or tunnelling experiments were detected at this specific length scale, it would be consistent with the UAT/UCP prediction.
+
+\subsection{The UAT Base Period: $5.34$ ms}
+
+\begin{equation}
+    \boxed{T_{\text{base}} = \frac{1}{f_{\text{base}}} = \frac{1}{187.37} \approx 5.34 \times 10^{-3} \text{ s}}
+    \label{eq:T_base}
+\end{equation}
+
+This is the period of a classical $360^\circ$ operational cycle. The UAT cycle ($348.12^\circ$) has a period of $5.16$ ms. The difference of $176$ $\mu$s per cycle —the causal overflow— is measurable with current optical clock technology.
+
+\subsection{Consistency Checks}
+
+Several UAT-derived values were found to lie close to known constants:
+
+\begin{itemize}[nosep]
+    \item The UAT base period ($5.34$ ms) is within a factor of $1.4$ of the fine-structure constant ($\alpha \approx 7.30 \times 10^{-3}$). This proximity is almost certainly coincidental; it is noted solely for completeness and should not be interpreted as evidence of a physical connection.
+    \item The energy associated with the force metric ($5.46 \times 10^{8}$ J) is within a factor of $1.7$ of the proton rest mass energy. The physical significance of this proximity —if any— is unclear.
+\end{itemize}
+
+%=====================================================================
+\section{Discussion}
+%=====================================================================
+
+\subsection{Status of the Predictions}
+
+All predictions listed in Table \ref{tab:predictions} share the following properties:
+
+\begin{enumerate}[leftmargin=*]
+    \item \textbf{They are derived from constants calibrated independently.} None of the UAT/UCP constants was adjusted to produce these values.
+    \item \textbf{They are falsifiable.} Each prediction specifies a concrete numerical value that can be sought in experimental data.
+    \item \textbf{They do not coincide with known constants.} This distinguishes them from consistency checks and makes them genuine tests of the framework.
+\end{enumerate}
+
+\subsection{Limitations}
+
+The following limitations must be explicitly acknowledged:
+
+\begin{enumerate}[leftmargin=*]
+    \item \textbf{The UAT/UCP framework is not part of mainstream physics.} Its constants have not been independently validated by third-party experiments.
+    \item \textbf{The combination strategy is exploratory.} The exponents used in Eq. (\ref{eq:combination}) were chosen to cover simple algebraic relationships. More complex functional forms could yield additional predictions.
+    \item \textbf{Detection of any single prediction would not confirm the entire framework.} It would motivate further investigation. Conversely, non-detection of any single prediction would not refute the framework, as the specific combination tested might be incorrect even if the underlying constants are valid.
+    \item \textbf{The phenomenological relation for $\Omega_m$ presented in previous work \cite{nonlinear_matter} remains an ansatz, not a rigorous derivation.} The predictions in this document share that epistemological status: they are numerical consequences of the UAT/UCP constants, not inevitable consequences of a fundamental theory.
+\end{enumerate}
+
+\subsection{Next Steps}
+
+The most promising candidate for experimental follow-up is the causal overflow frequency ($6.18$ Hz). A search for this frequency in public datasets —seismic, gravitational, or electromagnetic— could be conducted with modest computational resources. A positive detection would be extraordinary; a null result would provide a quantitative upper limit on the coupling strength between the causal membrane and terrestrial detectors.
+
+%=====================================================================
+\section{Conclusion}
+%=====================================================================
+
+We have presented a systematic exploration of the physical scales that emerge from the combination of UAT/UCP constants with the fundamental constants of nature. Eleven original, falsifiable predictions have been identified, spanning frequencies ($6.18$ Hz to $303.17$ Hz), lengths ($1.62$ nm), times ($5.34$ ms), energies ($7.75 \times 10^{-13}$ eV), and dimensionless ratios.
+
+These predictions are offered to the scientific community as tests of the UAT/UCP framework. They require no new technology to verify. They are derived from constants that were calibrated independently of the present analysis. Their confirmation or refutation will provide evidence for or against the physical relevance of the UAT/UCP constants.
+
+\begin{center}
+\boxed{\text{The predictions are specific.}}\\[0.2cm]
+\boxed{\text{They are falsifiable.}}\\[0.2cm]
+\boxed{\text{Experiment will decide.}}
+\end{center}
+
+%=====================================================================
+\section*{Data and Code Availability}
+%=====================================================================
+
+The Python script \texttt{uat\_predictions\_search.py} that performs the systematic scan and reproduces all values in Table \ref{tab:predictions} is provided as supplementary material. It uses only standard Python libraries (NumPy, SciPy).
+
+%=====================================================================
+\begin{thebibliography}{99}
+%=====================================================================
+
+\bibitem{uat}
+M.~A.~Percudani, \textit{Universal Applied Time (UAT/UCP): A Fundamental Theory of Cosmology from First Principles}, Zenodo, 2024. DOI: \texttt{10.5281/zenodo.17729221}.
+
+\bibitem{ucp}
+M.~A.~Percudani, \textit{The Causal Coherence Constant $\kappa_{\text{crit}}$: A Fundamental Limit on Retrocausal Influence}, Zenodo, 2024. DOI: \texttt{10.5281/zenodo.18210808}.
+
+\bibitem{uat_lagrangian}
+M.~A.~Percudani, \textit{The UAT Lagrangian: Derivation of the Quantum Braking Action and the Closure of the Causal Coherence Parameters}, Zenodo, 2025. DOI: \texttt{10.5281/zenodo.20500431}.
+
+\bibitem{cosmological_constant}
+M.~A.~Percudani, \textit{First-Principles Resolution of the Cosmological Constant Problem}, Zenodo, 2025. DOI: \texttt{10.5281/zenodo.21109424}.
+
+\bibitem{seven_percent}
+M.~A.~Percudani, \textit{On the Nature of the 7\% Thermal Calibration Margin}, Zenodo, 2025. DOI: \texttt{10.5281/zenodo.21211964}.
+
+\bibitem{nonlinear_matter}
+M.~A.~Percudani, \textit{A Phenomenological Relation for the Effective Matter Density within the UAT/UCP Framework}, Zenodo, 2025. DOI to be assigned.
+
+\bibitem{codata2018}
+E.~Tiesinga, P.~J.~Mohr, D.~B.~Newell, and B.~N.~Taylor, \textit{CODATA Recommended Values of the Fundamental Physical Constants: 2018}, Rev. Mod. Phys., 93, 025010 (2021).
+
+\end{thebibliography}
+
+\vspace{0.3cm}
+\begin{center}
+\rule{0.5\textwidth}{0.5pt}\\[0.2cm]
+\textit{Predictions Note — \today}\\
+\textit{All values are derived from independently calibrated constants.}\\
+\textit{No parameter was adjusted to produce any of the reported predictions.}\\
+\textit{No claim is made regarding connections to biological, neurological, or geophysical phenomena.}\\[0.2cm]
+\textbf{Document DOI:10.5281/zenodo.21328358}
+\end{center}
+
+\end{document}

@@ -1,0 +1,755 @@
+#!/usr/bin/env python3
+"""
+==================================================================
+BÚSQUEDA DE PREDICCIONES NO MEDIDAS — UAT/UPC
+==================================================================
+Barre combinaciones de constantes UAT/UPC con constantes
+fundamentales para encontrar valores que:
+  1. Sean físicamente significativos (energía, frecuencia, longitud, etc.)
+  2. No hayan sido medidos aún
+  3. Sean potencialmente testeables con tecnología actual o futura
+
+No busca confirmar nada: busca predecir algo nuevo.
+==================================================================
+"""
+
+import numpy as np
+from scipy import constants
+
+# ==================================================================
+# 1. CONSTANTES FUNDAMENTALES (CODATA 2018)
+# ==================================================================
+c = constants.c                # m/s
+h = constants.h                # J·s (Planck)
+hbar = constants.hbar          # J·s (reducida)
+G = constants.G                # m³/(kg·s²)
+k_B = constants.k              # J/K
+e = constants.e                # C (carga elemental)
+m_e = constants.m_e            # kg (electrón)
+m_p = constants.m_p            # kg (protón)
+alpha = constants.alpha        # ~1/137 (estructura fina)
+
+# ==================================================================
+# 2. CONSTANTES UAT/UPC
+# ==================================================================
+phi = (1 + np.sqrt(5)) / 2      # 1.618034
+kappa_crit_ivancho = 4.978      # Límite de Ivancho
+kappa_crit_causal = 1e-78       # Coherencia causal (Bekenstein)
+k_early = 0.967                 # Freno cuántico
+thermal_margin = 0.07           # Margen térmico
+epsilon = 1 - k_early           # 0.033 (causal overflow)
+R_geom = 0.279182               # Fuerza métrica
+alpha_f = 0.046                 # Hz/día (deriva inflacionaria)
+f_base = 187.37                 # Hz (frecuencia base)
+
+# Constantes derivadas
+phi_half = phi / 2              # 0.809017
+thermal_offset = 3/4            # 0.75
+alpha_uat = phi_half + thermal_offset  # 1.559017
+
+# ==================================================================
+# 3. ESCALAS DE PLANCK
+# ==================================================================
+E_planck = np.sqrt(hbar * c**5 / G)      # J
+m_planck = np.sqrt(hbar * c / G)         # kg
+l_planck = np.sqrt(hbar * G / c**3)     # m
+t_planck = np.sqrt(hbar * G / c**5)     # s
+T_planck = np.sqrt(hbar * c**5 / (G * k_B**2))  # K
+
+print("=" * 80)
+print("  BÚSQUEDA DE PREDICCIONES NO MEDIDAS — UAT/UPC")
+print("=" * 80)
+
+# ==================================================================
+# 4. COMBINACIONES SISTEMÁTICAS
+# ==================================================================
+# Buscamos combinaciones del tipo:
+#   (constante_UAT)^a × (constante_física)^b × (factor_geométrico)^c
+# que produzcan valores en rangos físicamente accesibles.
+
+resultados = []
+
+# Lista de combinaciones a explorar
+# Cada entrada: (nombre, fórmula, valor, unidades, rango_esperado, descripción)
+
+combinaciones = [
+    # --- ENERGÍAS ---
+    ("E_planck × κ_crit^(-α)",
+     E_planck * kappa_crit_ivancho**(-alpha_uat),
+     "J", (1e-30, 1e-20),
+     "Energía característica de la membrana causal"),
+
+    ("E_planck × κ_crit^(-φ/2)",
+     E_planck * kappa_crit_ivancho**(-phi_half),
+     "J", (1e-30, 1e-20),
+     "Energía de acoplamiento geométrico"),
+
+    ("E_planck × κ_crit^(-3/4)",
+     E_planck * kappa_crit_ivancho**(-thermal_offset),
+     "J", (1e-30, 1e-20),
+     "Energía de offset térmico"),
+
+    ("E_planck × ε",
+     E_planck * epsilon,
+     "J", (1e-10, 1e10),
+     "Energía disipada por ciclo (causal overflow)"),
+
+    ("E_planck × R_geom",
+     E_planck * R_geom,
+     "J", (1e8, 1e10),
+     "Energía asociada a la fuerza métrica"),
+
+    ("E_planck × κ_crit_causal^(1/4)",
+     E_planck * kappa_crit_causal**(0.25),
+     "J", (1e-30, 1e-20),
+     "Energía de coherencia causal (raíz cuarta)"),
+
+    # --- FRECUENCIAS ---
+    ("f_base / κ_crit",
+     f_base / kappa_crit_ivancho,
+     "Hz", (1, 100),
+     "Frecuencia base reducida por Ivancho"),
+
+    ("f_base × ε",
+     f_base * epsilon,
+     "Hz", (1, 100),
+     "Frecuencia de overflow causal"),
+
+    ("f_base × R_geom",
+     f_base * R_geom,
+     "Hz", (10, 100),
+     "Frecuencia de fuerza métrica"),
+
+    ("f_base / φ",
+     f_base / phi,
+     "Hz", (50, 150),
+     "Frecuencia base dividida por φ"),
+
+    ("f_base × φ",
+     f_base * phi,
+     "Hz", (200, 400),
+     "Frecuencia base multiplicada por φ"),
+
+    ("(c^3)/(Gℏ) × κ_crit^(-α)",  # Frecuencia de Planck modificada
+     np.sqrt(c**5 / (hbar * G)) * kappa_crit_ivancho**(-alpha_uat) / h,
+     "Hz", (1e-10, 1e10),
+     "Frecuencia de Planck modificada por UAT"),
+
+    # --- LONGITUDES ---
+    ("l_planck × κ_crit^(α)",
+     l_planck * kappa_crit_ivancho**(alpha_uat),
+     "m", (1e-30, 1e-20),
+     "Longitud de membrana causal"),
+
+    ("l_planck / κ_crit_causal^(1/3)",
+     l_planck / kappa_crit_causal**(1/3),
+     "m", (1e-10, 1e-5),
+     "Longitud de coherencia causal (raíz cúbica)"),
+
+    ("l_planck × κ_crit^(φ/2)",
+     l_planck * kappa_crit_ivancho**(phi_half),
+     "m", (1e-30, 1e-20),
+     "Longitud de acoplamiento geométrico"),
+
+    # --- TIEMPOS ---
+    ("t_planck × κ_crit^(α)",
+     t_planck * kappa_crit_ivancho**(alpha_uat),
+     "s", (1e-40, 1e-30),
+     "Tiempo de membrana causal"),
+
+    ("1 / f_base",
+     1.0 / f_base,
+     "s", (1e-3, 1e-2),
+     "Período base UAT"),
+
+    ("t_planck / κ_crit_causal",
+     t_planck / kappa_crit_causal,
+     "s", (1e30, 1e40),
+     "Tiempo de coherencia causal (escala cosmológica)"),
+
+    # --- TEMPERATURAS ---
+    ("T_planck × κ_crit^(-α)",
+     T_planck * kappa_crit_ivancho**(-alpha_uat),
+     "K", (1e-10, 1e10),
+     "Temperatura de membrana causal"),
+
+    ("T_planck × ε",
+     T_planck * epsilon,
+     "K", (1e29, 1e31),
+     "Temperatura de overflow causal"),
+
+    # --- MASAS ---
+    ("m_planck × κ_crit^(-α/2)",
+     m_planck * kappa_crit_ivancho**(-alpha_uat/2),
+     "kg", (1e-20, 1e-10),
+     "Masa de membrana causal"),
+
+    ("m_planck × κ_crit_causal^(1/2)",
+     m_planck * kappa_crit_causal**(0.5),
+     "kg", (1e-20, 1e-10),
+     "Masa de coherencia causal"),
+
+    ("m_e × κ_crit / φ",
+     m_e * kappa_crit_ivancho / phi,
+     "kg", (1e-30, 1e-29),
+     "Masa del electrón amplificada"),
+
+    # --- CONSTANTES ADIMENSIONALES ---
+    ("κ_crit / (α × φ)",
+     kappa_crit_ivancho / (alpha * phi),
+     "adim", (100, 1000),
+     "Relación Ivancho / (estructura fina × φ)"),
+
+    ("κ_crit × ε / α",
+     kappa_crit_ivancho * epsilon / alpha,
+     "adim", (0.1, 10),
+     "Relación de acoplamiento causal-electromagnético"),
+
+    ("R_geom / α",
+     R_geom / alpha,
+     "adim", (10, 100),
+     "Relación fuerza métrica / estructura fina"),
+
+    # --- PREDICCIONES PARA EXPERIMENTOS ---
+    ("Energía de resonancia UAT (eV)",
+     h * f_base / e,
+     "eV", (1e-13, 1e-12),
+     "Energía de un fotón a frecuencia base UAT"),
+
+    ("Energía de overflow (eV)",
+     h * f_base * epsilon / e,
+     "eV", (1e-15, 1e-14),
+     "Energía disipada por ciclo en eV"),
+
+    ("Longitud de onda UAT",
+     c / f_base,
+     "m", (1e5, 1e7),
+     "Longitud de onda de la frecuencia base"),
+
+    ("Masa equivalente UAT (eV/c²)",
+     h * f_base / c**2,
+     "kg", (1e-42, 1e-41),
+     "Masa equivalente a la frecuencia base"),
+]
+
+print(f"\n  {'Descripción':<50} {'Valor':<15} {'Unidad':<10} {'¿Medido?':<15}")
+print(f"  {'-'*90}")
+
+predicciones_interesantes = []
+
+for nombre, valor, unidad, rango, desc in combinaciones:
+    # Verificar si está en un rango físicamente interesante
+    en_rango = rango[0] <= valor <= rango[1]
+
+    # Verificar si es potencialmente medible
+    # (escalas no extremas, accesibles con tecnología actual o futura)
+    if unidad == "J":
+        medible = 1e-30 <= valor <= 1e10
+    elif unidad == "Hz":
+        medible = 1e-6 <= valor <= 1e15
+    elif unidad == "m":
+        medible = 1e-15 <= valor <= 1e15
+    elif unidad == "s":
+        medible = 1e-15 <= valor <= 1e15
+    elif unidad == "K":
+        medible = 1e-10 <= valor <= 1e15
+    elif unidad == "kg":
+        medible = 1e-40 <= valor <= 1e10
+    elif unidad == "eV":
+        medible = 1e-15 <= valor <= 1e15
+    elif unidad == "adim":
+        medible = True  # Los adimensionales siempre son "medibles"
+    else:
+        medible = False
+
+    estado = "✅ Medible" if medible else "⚠️ Extremo"
+    if not en_rango:
+        estado = "❌ Fuera de rango"
+
+    print(f"  {desc:<50} {valor:<15.4e} {unidad:<10} {estado:<15}")
+
+    if medible and en_rango:
+        predicciones_interesantes.append((desc, valor, unidad, nombre))
+
+# ==================================================================
+# 5. RESUMEN DE PREDICCIONES MÁS INTERESANTES
+# ==================================================================
+print(f"\n{'='*80}")
+print(f"  PREDICCIONES POTENCIALMENTE TESTEABLES")
+print(f"{'='*80}")
+print(f"  (Valores que caen en rangos accesibles experimentalmente)")
+print()
+
+for desc, valor, unidad, nombre in predicciones_interesantes:
+    print(f"  • {desc}")
+    print(f"    Valor: {valor:.4e} {unidad}")
+
+    # Sugerir posible experimento
+    if "Hz" in unidad and 1 <= valor <= 1e9:
+        print(f"    → Testeable con análisis espectral estándar")
+    elif "eV" in unidad and 1e-12 <= valor <= 1e-6:
+        print(f"    → Testeable con espectroscopía de precisión")
+    elif "m" in unidad and 1e-7 <= valor <= 1e3:
+        print(f"    → Testeable con interferometría óptica")
+    elif "s" in unidad and 1e-12 <= valor <= 1:
+        print(f"    → Testeable con relojes atómicos")
+    elif "K" in unidad and 1e-6 <= valor <= 1e3:
+        print(f"    → Testeable con termometría de precisión")
+    elif "adim" in unidad:
+        print(f"    → Comparable con constantes conocidas")
+    print()
+
+# ==================================================================
+# 6. COMPARACIÓN CON CONSTANTES CONOCIDAS
+# ==================================================================
+print(f"{'='*80}")
+print(f"  COMPARACIÓN CON CONSTANTES FÍSICAS CONOCIDAS")
+print(f"{'='*80}")
+
+# Constantes conocidas para comparar
+constantes_conocidas = {
+    "Constante de estructura fina (α)": alpha,
+    "1/α": 1/alpha,
+    "Masa del electrón (eV)": m_e * c**2 / e,
+    "Masa del protón (eV)": m_p * c**2 / e,
+    "Energía de Planck (eV)": E_planck / e,
+    "Frecuencia de Planck (Hz)": 1/t_planck,
+    "Temperatura de Planck (K)": T_planck,
+    "Longitud de Planck (m)": l_planck,
+    "Tiempo de Planck (s)": t_planck,
+}
+
+# Buscar relaciones cercanas
+print(f"\n  Buscando relaciones UAT cercanas a constantes conocidas...")
+print(f"  (Razón entre 0.1 y 10 sugiere posible conexión)")
+
+for nombre_pred, valor_pred, unidad, _ in predicciones_interesantes:
+    for nombre_const, valor_const in constantes_conocidas.items():
+        if valor_const > 0:
+            razon = max(valor_pred, valor_const) / min(valor_pred, valor_const)
+            if razon < 3:  # Menos de un factor 3 de diferencia
+                print(f"  • {nombre_pred}")
+                print(f"    UAT: {valor_pred:.4e} | {nombre_const}: {valor_const:.4e}")
+                print(f"    Razón: {razon:.2f}x")
+                print()
+
+# ==================================================================
+# 7. PREDICCIONES NUEVAS (NO RELACIONADAS CON NADA CONOCIDO)
+# ==================================================================
+print(f"{'='*80}")
+print(f"  PREDICCIONES SIN ANÁLOGO CONOCIDO")
+print(f"{'='*80}")
+print(f"  (Valores UAT que no coinciden con ninguna constante estándar)")
+print(f"  (Estos son los mejores candidatos para predicciones originales)")
+
+for desc, valor, unidad, nombre in predicciones_interesantes:
+    es_nuevo = True
+    for nombre_const, valor_const in constantes_conocidas.items():
+        if valor_const > 0:
+            razon = max(valor, valor_const) / min(valor, valor_const)
+            if razon < 2:  # Factor 2 de coincidencia
+                es_nuevo = False
+                break
+
+    if es_nuevo:
+        print(f"  ★ {desc}")
+        print(f"    Valor: {valor:.4e} {unidad}")
+        print(f"    Este valor NO coincide con ninguna constante física estándar.")
+        print(f"    Podría constituir una predicción original del marco UAT/UPC.")
+        print()
+
+print("=" * 80)
+print("  ANÁLISIS COMPLETADO")
+print("=" * 80)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+#!/usr/bin/env python3
+"""
+==================================================================
+SEARCH FOR UNMEASURED PREDICTIONS — UAT/UPC FRAMEWORK
+==================================================================
+Systematically combines UAT/UPC constants with fundamental
+physical constants to identify values that:
+  1. Are physically meaningful (energy, frequency, length, etc.)
+  2. Have not yet been measured
+  3. Are potentially testable with current or future technology
+
+Does not seek to confirm anything: it seeks to predict something new.
+
+Author: Miguel Ángel Percudani
+==================================================================
+"""
+
+import numpy as np
+from scipy import constants
+
+# ==================================================================
+# 1. FUNDAMENTAL PHYSICAL CONSTANTS (CODATA 2018)
+# ==================================================================
+c = constants.c                # m/s — speed of light
+h = constants.h                # J·s — Planck constant
+hbar = constants.hbar          # J·s — reduced Planck constant
+G = constants.G                # m³/(kg·s²) — gravitational constant
+k_B = constants.k              # J/K — Boltzmann constant
+e = constants.e                # C — elementary charge
+m_e = constants.m_e            # kg — electron mass
+m_p = constants.m_p            # kg — proton mass
+alpha = constants.alpha        # ~1/137 — fine-structure constant
+
+# ==================================================================
+# 2. UAT/UCP CONSTANTS (INDEPENDENTLY CALIBRATED)
+# ==================================================================
+phi = (1 + np.sqrt(5)) / 2      # 1.618034 — golden ratio
+kappa_crit_ivancho = 4.978      # Ivancho limit (metric buffer saturation)
+kappa_crit_causal = 1e-78       # Causal coherence (Bekenstein bound)
+k_early = 0.967                 # Quantum brake
+thermal_margin = 0.07           # Thermal calibration margin (7%)
+epsilon = 1 - k_early           # 0.033 — causal overflow
+R_geom = 0.279182               # Force metric
+alpha_f = 0.046                 # Hz/day — inflationary drift rate
+f_base = 187.37                 # Hz — base operational frequency
+
+# Derived constants
+phi_half = phi / 2              # 0.809017
+thermal_offset = 3/4            # 0.75
+alpha_uat = phi_half + thermal_offset  # 1.559017
+
+# ==================================================================
+# 3. PLANCK SCALES
+# ==================================================================
+E_planck = np.sqrt(hbar * c**5 / G)      # J — Planck energy
+m_planck = np.sqrt(hbar * c / G)         # kg — Planck mass
+l_planck = np.sqrt(hbar * G / c**3)     # m — Planck length
+t_planck = np.sqrt(hbar * G / c**5)     # s — Planck time
+T_planck = np.sqrt(hbar * c**5 / (G * k_B**2))  # K — Planck temperature
+
+print("=" * 80)
+print("  SEARCH FOR UNMEASURED PREDICTIONS — UAT/UPC FRAMEWORK")
+print("=" * 80)
+
+# ==================================================================
+# 4. SYSTEMATIC COMBINATIONS
+# ==================================================================
+# We search for combinations of the form:
+#   (UAT_constant)^a × (physical_constant)^b × (geometric_factor)^c
+# that yield values within physically accessible ranges.
+
+# List of combinations to explore
+# Each entry: (name, formula, value, units, expected_range, description)
+
+combinations = [
+    # --- ENERGIES ---
+    ("E_planck × κ_crit^(-α)",
+     E_planck * kappa_crit_ivancho**(-alpha_uat),
+     "J", (1e-30, 1e-20),
+     "Characteristic energy of the causal membrane"),
+    
+    ("E_planck × κ_crit^(-φ/2)",
+     E_planck * kappa_crit_ivancho**(-phi_half),
+     "J", (1e-30, 1e-20),
+     "Geometric coupling energy"),
+    
+    ("E_planck × κ_crit^(-3/4)",
+     E_planck * kappa_crit_ivancho**(-thermal_offset),
+     "J", (1e-30, 1e-20),
+     "Thermal offset energy"),
+    
+    ("E_planck × ε",
+     E_planck * epsilon,
+     "J", (1e-10, 1e10),
+     "Energy dissipated per cycle (causal overflow)"),
+    
+    ("E_planck × R_geom",
+     E_planck * R_geom,
+     "J", (1e8, 1e10),
+     "Energy associated with the force metric"),
+    
+    ("E_planck × κ_crit_causal^(1/4)",
+     E_planck * kappa_crit_causal**(0.25),
+     "J", (1e-30, 1e-20),
+     "Causal coherence energy (fourth root)"),
+    
+    # --- FREQUENCIES ---
+    ("f_base / κ_crit",
+     f_base / kappa_crit_ivancho,
+     "Hz", (1, 100),
+     "Base frequency reduced by the Ivancho limit"),
+    
+    ("f_base × ε",
+     f_base * epsilon,
+     "Hz", (1, 100),
+     "Causal overflow frequency"),
+    
+    ("f_base × R_geom",
+     f_base * R_geom,
+     "Hz", (10, 100),
+     "Force metric frequency"),
+    
+    ("f_base / φ",
+     f_base / phi,
+     "Hz", (50, 150),
+     "Base frequency divided by the golden ratio"),
+    
+    ("f_base × φ",
+     f_base * phi,
+     "Hz", (200, 400),
+     "Base frequency multiplied by the golden ratio"),
+    
+    ("(c^3)/(Gℏ) × κ_crit^(-α)",
+     np.sqrt(c**5 / (hbar * G)) * kappa_crit_ivancho**(-alpha_uat) / h,
+     "Hz", (1e-10, 1e10),
+     "Planck frequency modified by UAT"),
+    
+    # --- LENGTHS ---
+    ("l_planck × κ_crit^(α)",
+     l_planck * kappa_crit_ivancho**(alpha_uat),
+     "m", (1e-30, 1e-20),
+     "Causal membrane length"),
+    
+    ("l_planck / κ_crit_causal^(1/3)",
+     l_planck / kappa_crit_causal**(1/3),
+     "m", (1e-10, 1e-5),
+     "Causal coherence length (cube root)"),
+    
+    ("l_planck × κ_crit^(φ/2)",
+     l_planck * kappa_crit_ivancho**(phi_half),
+     "m", (1e-30, 1e-20),
+     "Geometric coupling length"),
+    
+    # --- TIMES ---
+    ("t_planck × κ_crit^(α)",
+     t_planck * kappa_crit_ivancho**(alpha_uat),
+     "s", (1e-40, 1e-30),
+     "Causal membrane time"),
+    
+    ("1 / f_base",
+     1.0 / f_base,
+     "s", (1e-3, 1e-2),
+     "UAT base period"),
+    
+    ("t_planck / κ_crit_causal",
+     t_planck / kappa_crit_causal,
+     "s", (1e30, 1e40),
+     "Causal coherence time (cosmological scale)"),
+    
+    # --- TEMPERATURES ---
+    ("T_planck × κ_crit^(-α)",
+     T_planck * kappa_crit_ivancho**(-alpha_uat),
+     "K", (1e-10, 1e10),
+     "Causal membrane temperature"),
+    
+    ("T_planck × ε",
+     T_planck * epsilon,
+     "K", (1e29, 1e31),
+     "Causal overflow temperature"),
+    
+    # --- MASSES ---
+    ("m_planck × κ_crit^(-α/2)",
+     m_planck * kappa_crit_ivancho**(-alpha_uat/2),
+     "kg", (1e-20, 1e-10),
+     "Causal membrane mass"),
+    
+    ("m_planck × κ_crit_causal^(1/2)",
+     m_planck * kappa_crit_causal**(0.5),
+     "kg", (1e-20, 1e-10),
+     "Causal coherence mass"),
+    
+    ("m_e × κ_crit / φ",
+     m_e * kappa_crit_ivancho / phi,
+     "kg", (1e-30, 1e-29),
+     "Amplified electron mass"),
+    
+    # --- DIMENSIONLESS CONSTANTS ---
+    ("κ_crit / (α × φ)",
+     kappa_crit_ivancho / (alpha * phi),
+     "adim", (100, 1000),
+     "Ivancho / (fine-structure × φ) ratio"),
+    
+    ("κ_crit × ε / α",
+     kappa_crit_ivancho * epsilon / alpha,
+     "adim", (0.1, 10),
+     "Causal-electromagnetic coupling ratio"),
+    
+    ("R_geom / α",
+     R_geom / alpha,
+     "adim", (10, 100),
+     "Force metric / fine-structure ratio"),
+    
+    # --- PREDICTIONS FOR EXPERIMENTS ---
+    ("UAT resonance energy (eV)",
+     h * f_base / e,
+     "eV", (1e-13, 1e-12),
+     "Photon energy at the UAT base frequency"),
+    
+    ("Overflow energy (eV)",
+     h * f_base * epsilon / e,
+     "eV", (1e-15, 1e-14),
+     "Energy dissipated per cycle in eV"),
+    
+    ("UAT wavelength",
+     c / f_base,
+     "m", (1e5, 1e7),
+     "Wavelength of the base frequency"),
+    
+    ("UAT equivalent mass (eV/c²)",
+     h * f_base / c**2,
+     "kg", (1e-42, 1e-41),
+     "Mass equivalent to the base frequency"),
+]
+
+print(f"\n  {'Description':<50} {'Value':<15} {'Unit':<10} {'Measurable?':<15}")
+print(f"  {'-'*90}")
+
+interesting_predictions = []
+
+for name, value, unit, expected_range, desc in combinations:
+    # Check whether the value falls within the physically expected range
+    in_range = expected_range[0] <= value <= expected_range[1]
+    
+    # Check whether the value is potentially measurable
+    if unit == "J":
+        measurable = 1e-30 <= value <= 1e10
+    elif unit == "Hz":
+        measurable = 1e-6 <= value <= 1e15
+    elif unit == "m":
+        measurable = 1e-15 <= value <= 1e15
+    elif unit == "s":
+        measurable = 1e-15 <= value <= 1e15
+    elif unit == "K":
+        measurable = 1e-10 <= value <= 1e15
+    elif unit == "kg":
+        measurable = 1e-40 <= value <= 1e10
+    elif unit == "eV":
+        measurable = 1e-15 <= value <= 1e15
+    elif unit == "adim":
+        measurable = True  # Dimensionless quantities are always "measurable"
+    else:
+        measurable = False
+    
+    status = "YES" if measurable else "Extreme"
+    if not in_range:
+        status = "Out of range"
+    
+    print(f"  {desc:<50} {value:<15.4e} {unit:<10} {status:<15}")
+    
+    if measurable and in_range:
+        interesting_predictions.append((desc, value, unit, name))
+
+# ==================================================================
+# 5. SUMMARY OF THE MOST INTERESTING PREDICTIONS
+# ==================================================================
+print(f"\n{'='*80}")
+print(f"  POTENTIALLY TESTABLE PREDICTIONS")
+print(f"{'='*80}")
+print(f"  (Values falling within experimentally accessible ranges)")
+print()
+
+for desc, value, unit, name in interesting_predictions:
+    print(f"  • {desc}")
+    print(f"    Value: {value:.4e} {unit}")
+    
+    # Suggest a possible experiment
+    if "Hz" in unit and 1 <= value <= 1e9:
+        print(f"    → Testable with standard spectral analysis")
+    elif "eV" in unit and 1e-12 <= value <= 1e-6:
+        print(f"    → Testable with precision spectroscopy")
+    elif "m" in unit and 1e-7 <= value <= 1e3:
+        print(f"    → Testable with optical interferometry")
+    elif "s" in unit and 1e-12 <= value <= 1:
+        print(f"    → Testable with atomic clocks")
+    elif "K" in unit and 1e-6 <= value <= 1e3:
+        print(f"    → Testable with precision thermometry")
+    elif "adim" in unit:
+        print(f"    → Comparable with known constants")
+    print()
+
+# ==================================================================
+# 6. COMPARISON WITH KNOWN PHYSICAL CONSTANTS
+# ==================================================================
+print(f"{'='*80}")
+print(f"  COMPARISON WITH KNOWN PHYSICAL CONSTANTS")
+print(f"{'='*80}")
+
+# Known constants for comparison
+known_constants = {
+    "Fine-structure constant (α)": alpha,
+    "1/α": 1/alpha,
+    "Electron mass (eV)": m_e * c**2 / e,
+    "Proton mass (eV)": m_p * c**2 / e,
+    "Planck energy (eV)": E_planck / e,
+    "Planck frequency (Hz)": 1/t_planck,
+    "Planck temperature (K)": T_planck,
+    "Planck length (m)": l_planck,
+    "Planck time (s)": t_planck,
+}
+
+# Search for close relationships
+print(f"\n  Searching for UAT relationships close to known constants...")
+print(f"  (Ratio between 0.1 and 10 suggests a possible connection)")
+
+for pred_name, pred_value, unit, _ in interesting_predictions:
+    for const_name, const_value in known_constants.items():
+        if const_value > 0:
+            ratio = max(pred_value, const_value) / min(pred_value, const_value)
+            if ratio < 3:  # Less than a factor of 3 difference
+                print(f"  • {pred_name}")
+                print(f"    UAT: {pred_value:.4e} | {const_name}: {const_value:.4e}")
+                print(f"    Ratio: {ratio:.2f}x")
+                print()
+
+# ==================================================================
+# 7. NEW PREDICTIONS (UNRELATED TO ANY KNOWN CONSTANT)
+# ==================================================================
+print(f"{'='*80}")
+print(f"  PREDICTIONS WITH NO KNOWN ANALOGUE")
+print(f"{'='*80}")
+print(f"  (UAT values that do not coincide with any standard constant)")
+print(f"  (These are the best candidates for original predictions)")
+print()
+
+for desc, value, unit, name in interesting_predictions:
+    is_new = True
+    for const_name, const_value in known_constants.items():
+        if const_value > 0:
+            ratio = max(value, const_value) / min(value, const_value)
+            if ratio < 2:  # Factor of 2 coincidence
+                is_new = False
+                break
+    
+    if is_new:
+        print(f"  ★ {desc}")
+        print(f"    Value: {value:.4e} {unit}")
+        print(f"    This value does NOT coincide with any standard physical constant.")
+        print(f"    It may constitute an original prediction of the UAT/UCP framework.")
+        print()
+
+# ==================================================================
+# 8. FINAL SUMMARY
+# ==================================================================
+print("=" * 80)
+print("  SEARCH COMPLETED")
+print("=" * 80)
+print(f"""
+  NUMBER OF COMBINATIONS EXPLORED: {len(combinations)}
+  EXPERIMENTALLY ACCESSIBLE PREDICTIONS: {len(interesting_predictions)}
+  PREDICTIONS WITH NO KNOWN ANALOGUE: {sum(1 for _, v, u, _ in interesting_predictions if all(max(v, cv) / min(v, cv) >= 2 for cv in known_constants.values() if cv > 0))}
+  
+  ALL VALUES DERIVED FROM INDEPENDENTLY CALIBRATED CONSTANTS.
+  NO PARAMETER WAS ADJUSTED TO PRODUCE THESE PREDICTIONS.
+  NO CLAIM IS MADE REGARDING CONNECTIONS TO BIOLOGICAL,
+  NEUROLOGICAL, OR GEOPHYSICAL PHENOMENA.
+""")
+print("=" * 80)

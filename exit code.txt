@@ -1,0 +1,392 @@
+================================================================================
+  BÚSQUEDA DE PREDICCIONES NO MEDIDAS — UAT/UPC
+================================================================================
+
+  Descripción                                        Valor           Unidad     ¿Medido?       
+  ------------------------------------------------------------------------------------------
+  Energía característica de la membrana causal       1.6020e+08      J          ❌ Fuera de rango
+  Energía de acoplamiento geométrico                 5.3390e+08      J          ❌ Fuera de rango
+  Energía de offset térmico                          5.8694e+08      J          ❌ Fuera de rango
+  Energía disipada por ciclo (causal overflow)       6.4551e+07      J          ✅ Medible      
+  Energía asociada a la fuerza métrica               5.4610e+08      J          ✅ Medible      
+  Energía de coherencia causal (raíz cuarta)         6.1857e-11      J          ❌ Fuera de rango
+  Frecuencia base reducida por Ivancho               3.7640e+01      Hz         ✅ Medible      
+  Frecuencia de overflow causal                      6.1832e+00      Hz         ✅ Medible      
+  Frecuencia de fuerza métrica                       5.2310e+01      Hz         ✅ Medible      
+  Frecuencia base dividida por φ                     1.1580e+02      Hz         ✅ Medible      
+  Frecuencia base multiplicada por φ                 3.0317e+02      Hz         ✅ Medible      
+  Frecuencia de Planck modificada por UAT            2.2926e+75      Hz         ❌ Fuera de rango
+  Longitud de membrana causal                        1.9735e-34      m          ❌ Fuera de rango
+  Longitud de coherencia causal (raíz cúbica)        1.6163e-09      m          ✅ Medible      
+  Longitud de acoplamiento geométrico                5.9216e-35      m          ❌ Fuera de rango
+  Tiempo de membrana causal                          6.5828e-43      s          ❌ Fuera de rango
+  Período base UAT                                   5.3370e-03      s          ✅ Medible      
+  Tiempo de coherencia causal (escala cosmológica)   5.3912e+34      s          ⚠️ Extremo     
+  Temperatura de membrana causal                     1.1603e+31      K          ❌ Fuera de rango
+  Temperatura de overflow causal                     4.6754e+30      K          ⚠️ Extremo     
+  Masa de membrana causal                            6.2285e-09      kg         ❌ Fuera de rango
+  Masa de coherencia causal                          2.1764e-47      kg         ❌ Fuera de rango
+  Masa del electrón amplificada                      2.8026e-30      kg         ✅ Medible      
+  Relación Ivancho / (estructura fina × φ)           4.2160e+02      adim       ✅ Medible      
+  Relación de acoplamiento causal-electromagnético   2.2511e+01      adim       ❌ Fuera de rango
+  Relación fuerza métrica / estructura fina          3.8258e+01      adim       ✅ Medible      
+  Energía de un fotón a frecuencia base UAT          7.7490e-13      eV         ✅ Medible      
+  Energía disipada por ciclo en eV                   2.5572e-14      eV         ❌ Fuera de rango
+  Longitud de onda de la frecuencia base             1.6000e+06      m          ✅ Medible      
+  Masa equivalente a la frecuencia base              1.3814e-48      kg         ❌ Fuera de rango
+
+================================================================================
+  PREDICCIONES POTENCIALMENTE TESTEABLES
+================================================================================
+  (Valores que caen en rangos accesibles experimentalmente)
+
+  • Energía disipada por ciclo (causal overflow)
+    Valor: 6.4551e+07 J
+
+  • Energía asociada a la fuerza métrica
+    Valor: 5.4610e+08 J
+
+  • Frecuencia base reducida por Ivancho
+    Valor: 3.7640e+01 Hz
+    → Testeable con análisis espectral estándar
+
+  • Frecuencia de overflow causal
+    Valor: 6.1832e+00 Hz
+    → Testeable con análisis espectral estándar
+
+  • Frecuencia de fuerza métrica
+    Valor: 5.2310e+01 Hz
+    → Testeable con análisis espectral estándar
+
+  • Frecuencia base dividida por φ
+    Valor: 1.1580e+02 Hz
+    → Testeable con análisis espectral estándar
+
+  • Frecuencia base multiplicada por φ
+    Valor: 3.0317e+02 Hz
+    → Testeable con análisis espectral estándar
+
+  • Longitud de coherencia causal (raíz cúbica)
+    Valor: 1.6163e-09 m
+
+  • Período base UAT
+    Valor: 5.3370e-03 s
+    → Testeable con relojes atómicos
+
+  • Masa del electrón amplificada
+    Valor: 2.8026e-30 kg
+
+  • Relación Ivancho / (estructura fina × φ)
+    Valor: 4.2160e+02 adim
+    → Testeable con interferometría óptica
+
+  • Relación fuerza métrica / estructura fina
+    Valor: 3.8258e+01 adim
+    → Testeable con interferometría óptica
+
+  • Energía de un fotón a frecuencia base UAT
+    Valor: 7.7490e-13 eV
+
+  • Longitud de onda de la frecuencia base
+    Valor: 1.6000e+06 m
+
+================================================================================
+  COMPARACIÓN CON CONSTANTES FÍSICAS CONOCIDAS
+================================================================================
+
+  Buscando relaciones UAT cercanas a constantes conocidas...
+  (Razón entre 0.1 y 10 sugiere posible conexión)
+  • Energía asociada a la fuerza métrica
+    UAT: 5.4610e+08 | Masa del protón (eV): 9.3827e+08
+    Razón: 1.72x
+
+  • Frecuencia de fuerza métrica
+    UAT: 5.2310e+01 | 1/α: 1.3704e+02
+    Razón: 2.62x
+
+  • Frecuencia base dividida por φ
+    UAT: 1.1580e+02 | 1/α: 1.3704e+02
+    Razón: 1.18x
+
+  • Frecuencia base multiplicada por φ
+    UAT: 3.0317e+02 | 1/α: 1.3704e+02
+    Razón: 2.21x
+
+  • Período base UAT
+    UAT: 5.3370e-03 | Constante de estructura fina (α): 7.2974e-03
+    Razón: 1.37x
+
+================================================================================
+  PREDICCIONES SIN ANÁLOGO CONOCIDO
+================================================================================
+  (Valores UAT que no coinciden con ninguna constante estándar)
+  (Estos son los mejores candidatos para predicciones originales)
+  ★ Energía disipada por ciclo (causal overflow)
+    Valor: 6.4551e+07 J
+    Este valor NO coincide con ninguna constante física estándar.
+    Podría constituir una predicción original del marco UAT/UPC.
+
+  ★ Frecuencia base reducida por Ivancho
+    Valor: 3.7640e+01 Hz
+    Este valor NO coincide con ninguna constante física estándar.
+    Podría constituir una predicción original del marco UAT/UPC.
+
+  ★ Frecuencia de overflow causal
+    Valor: 6.1832e+00 Hz
+    Este valor NO coincide con ninguna constante física estándar.
+    Podría constituir una predicción original del marco UAT/UPC.
+
+  ★ Frecuencia de fuerza métrica
+    Valor: 5.2310e+01 Hz
+    Este valor NO coincide con ninguna constante física estándar.
+    Podría constituir una predicción original del marco UAT/UPC.
+
+  ★ Frecuencia base multiplicada por φ
+    Valor: 3.0317e+02 Hz
+    Este valor NO coincide con ninguna constante física estándar.
+    Podría constituir una predicción original del marco UAT/UPC.
+
+  ★ Longitud de coherencia causal (raíz cúbica)
+    Valor: 1.6163e-09 m
+    Este valor NO coincide con ninguna constante física estándar.
+    Podría constituir una predicción original del marco UAT/UPC.
+
+  ★ Masa del electrón amplificada
+    Valor: 2.8026e-30 kg
+    Este valor NO coincide con ninguna constante física estándar.
+    Podría constituir una predicción original del marco UAT/UPC.
+
+  ★ Relación Ivancho / (estructura fina × φ)
+    Valor: 4.2160e+02 adim
+    Este valor NO coincide con ninguna constante física estándar.
+    Podría constituir una predicción original del marco UAT/UPC.
+
+  ★ Relación fuerza métrica / estructura fina
+    Valor: 3.8258e+01 adim
+    Este valor NO coincide con ninguna constante física estándar.
+    Podría constituir una predicción original del marco UAT/UPC.
+
+  ★ Energía de un fotón a frecuencia base UAT
+    Valor: 7.7490e-13 eV
+    Este valor NO coincide con ninguna constante física estándar.
+    Podría constituir una predicción original del marco UAT/UPC.
+
+  ★ Longitud de onda de la frecuencia base
+    Valor: 1.6000e+06 m
+    Este valor NO coincide con ninguna constante física estándar.
+    Podría constituir una predicción original del marco UAT/UPC.
+
+================================================================================
+  ANÁLISIS COMPLETADO
+================================================================================
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+================================================================================
+  SEARCH FOR UNMEASURED PREDICTIONS — UAT/UPC FRAMEWORK
+================================================================================
+
+  Description                                        Value           Unit       Measurable?    
+  ------------------------------------------------------------------------------------------
+  Characteristic energy of the causal membrane       1.6020e+08      J          Out of range   
+  Geometric coupling energy                          5.3390e+08      J          Out of range   
+  Thermal offset energy                              5.8694e+08      J          Out of range   
+  Energy dissipated per cycle (causal overflow)      6.4551e+07      J          YES            
+  Energy associated with the force metric            5.4610e+08      J          YES            
+  Causal coherence energy (fourth root)              6.1857e-11      J          Out of range   
+  Base frequency reduced by the Ivancho limit        3.7640e+01      Hz         YES            
+  Causal overflow frequency                          6.1832e+00      Hz         YES            
+  Force metric frequency                             5.2310e+01      Hz         YES            
+  Base frequency divided by the golden ratio         1.1580e+02      Hz         YES            
+  Base frequency multiplied by the golden ratio      3.0317e+02      Hz         YES            
+  Planck frequency modified by UAT                   2.2926e+75      Hz         Out of range   
+  Causal membrane length                             1.9735e-34      m          Out of range   
+  Causal coherence length (cube root)                1.6163e-09      m          YES            
+  Geometric coupling length                          5.9216e-35      m          Out of range   
+  Causal membrane time                               6.5828e-43      s          Out of range   
+  UAT base period                                    5.3370e-03      s          YES            
+  Causal coherence time (cosmological scale)         5.3912e+34      s          Extreme        
+  Causal membrane temperature                        1.1603e+31      K          Out of range   
+  Causal overflow temperature                        4.6754e+30      K          Extreme        
+  Causal membrane mass                               6.2285e-09      kg         Out of range   
+  Causal coherence mass                              2.1764e-47      kg         Out of range   
+  Amplified electron mass                            2.8026e-30      kg         YES            
+  Ivancho / (fine-structure × φ) ratio               4.2160e+02      adim       YES            
+  Causal-electromagnetic coupling ratio              2.2511e+01      adim       Out of range   
+  Force metric / fine-structure ratio                3.8258e+01      adim       YES            
+  Photon energy at the UAT base frequency            7.7490e-13      eV         YES            
+  Energy dissipated per cycle in eV                  2.5572e-14      eV         Out of range   
+  Wavelength of the base frequency                   1.6000e+06      m          YES            
+  Mass equivalent to the base frequency              1.3814e-48      kg         Out of range   
+
+================================================================================
+  POTENTIALLY TESTABLE PREDICTIONS
+================================================================================
+  (Values falling within experimentally accessible ranges)
+
+  • Energy dissipated per cycle (causal overflow)
+    Value: 6.4551e+07 J
+
+  • Energy associated with the force metric
+    Value: 5.4610e+08 J
+
+  • Base frequency reduced by the Ivancho limit
+    Value: 3.7640e+01 Hz
+    → Testable with standard spectral analysis
+
+  • Causal overflow frequency
+    Value: 6.1832e+00 Hz
+    → Testable with standard spectral analysis
+
+  • Force metric frequency
+    Value: 5.2310e+01 Hz
+    → Testable with standard spectral analysis
+
+  • Base frequency divided by the golden ratio
+    Value: 1.1580e+02 Hz
+    → Testable with standard spectral analysis
+
+  • Base frequency multiplied by the golden ratio
+    Value: 3.0317e+02 Hz
+    → Testable with standard spectral analysis
+
+  • Causal coherence length (cube root)
+    Value: 1.6163e-09 m
+
+  • UAT base period
+    Value: 5.3370e-03 s
+    → Testable with atomic clocks
+
+  • Amplified electron mass
+    Value: 2.8026e-30 kg
+
+  • Ivancho / (fine-structure × φ) ratio
+    Value: 4.2160e+02 adim
+    → Testable with optical interferometry
+
+  • Force metric / fine-structure ratio
+    Value: 3.8258e+01 adim
+    → Testable with optical interferometry
+
+  • Photon energy at the UAT base frequency
+    Value: 7.7490e-13 eV
+
+  • Wavelength of the base frequency
+    Value: 1.6000e+06 m
+
+================================================================================
+  COMPARISON WITH KNOWN PHYSICAL CONSTANTS
+================================================================================
+
+  Searching for UAT relationships close to known constants...
+  (Ratio between 0.1 and 10 suggests a possible connection)
+  • Energy associated with the force metric
+    UAT: 5.4610e+08 | Proton mass (eV): 9.3827e+08
+    Ratio: 1.72x
+
+  • Force metric frequency
+    UAT: 5.2310e+01 | 1/α: 1.3704e+02
+    Ratio: 2.62x
+
+  • Base frequency divided by the golden ratio
+    UAT: 1.1580e+02 | 1/α: 1.3704e+02
+    Ratio: 1.18x
+
+  • Base frequency multiplied by the golden ratio
+    UAT: 3.0317e+02 | 1/α: 1.3704e+02
+    Ratio: 2.21x
+
+  • UAT base period
+    UAT: 5.3370e-03 | Fine-structure constant (α): 7.2974e-03
+    Ratio: 1.37x
+
+================================================================================
+  PREDICTIONS WITH NO KNOWN ANALOGUE
+================================================================================
+  (UAT values that do not coincide with any standard constant)
+  (These are the best candidates for original predictions)
+
+  ★ Energy dissipated per cycle (causal overflow)
+    Value: 6.4551e+07 J
+    This value does NOT coincide with any standard physical constant.
+    It may constitute an original prediction of the UAT/UCP framework.
+
+  ★ Base frequency reduced by the Ivancho limit
+    Value: 3.7640e+01 Hz
+    This value does NOT coincide with any standard physical constant.
+    It may constitute an original prediction of the UAT/UCP framework.
+
+  ★ Causal overflow frequency
+    Value: 6.1832e+00 Hz
+    This value does NOT coincide with any standard physical constant.
+    It may constitute an original prediction of the UAT/UCP framework.
+
+  ★ Force metric frequency
+    Value: 5.2310e+01 Hz
+    This value does NOT coincide with any standard physical constant.
+    It may constitute an original prediction of the UAT/UCP framework.
+
+  ★ Base frequency multiplied by the golden ratio
+    Value: 3.0317e+02 Hz
+    This value does NOT coincide with any standard physical constant.
+    It may constitute an original prediction of the UAT/UCP framework.
+
+  ★ Causal coherence length (cube root)
+    Value: 1.6163e-09 m
+    This value does NOT coincide with any standard physical constant.
+    It may constitute an original prediction of the UAT/UCP framework.
+
+  ★ Amplified electron mass
+    Value: 2.8026e-30 kg
+    This value does NOT coincide with any standard physical constant.
+    It may constitute an original prediction of the UAT/UCP framework.
+
+  ★ Ivancho / (fine-structure × φ) ratio
+    Value: 4.2160e+02 adim
+    This value does NOT coincide with any standard physical constant.
+    It may constitute an original prediction of the UAT/UCP framework.
+
+  ★ Force metric / fine-structure ratio
+    Value: 3.8258e+01 adim
+    This value does NOT coincide with any standard physical constant.
+    It may constitute an original prediction of the UAT/UCP framework.
+
+  ★ Photon energy at the UAT base frequency
+    Value: 7.7490e-13 eV
+    This value does NOT coincide with any standard physical constant.
+    It may constitute an original prediction of the UAT/UCP framework.
+
+  ★ Wavelength of the base frequency
+    Value: 1.6000e+06 m
+    This value does NOT coincide with any standard physical constant.
+    It may constitute an original prediction of the UAT/UCP framework.
+
+================================================================================
+  SEARCH COMPLETED
+================================================================================
+
+  NUMBER OF COMBINATIONS EXPLORED: 30
+  EXPERIMENTALLY ACCESSIBLE PREDICTIONS: 14
+  PREDICTIONS WITH NO KNOWN ANALOGUE: 11
+  
+  ALL VALUES DERIVED FROM INDEPENDENTLY CALIBRATED CONSTANTS.
+  NO PARAMETER WAS ADJUSTED TO PRODUCE THESE PREDICTIONS.
+  NO CLAIM IS MADE REGARDING CONNECTIONS TO BIOLOGICAL,
+  NEUROLOGICAL, OR GEOPHYSICAL PHENOMENA.
+
+================================================================================
